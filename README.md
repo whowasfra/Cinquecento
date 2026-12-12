@@ -1,100 +1,95 @@
 # Cinquecento
 
-Implementazione web del classico gioco di carte italiano Cinquecento, popolare nel sud Italia. Il gioco è basato sulla Briscola con l'aggiunta delle dichiarazioni che aggiungono un livello strategico ulteriore.
+Cinquecento is a web implementation of the traditional Italian card game of the same name, popular in southern Italy. It builds on Briscola and adds declarations that bring an extra strategic layer to play.
 
-## Descrizione
+The project was created for a Web Design course. Players can compete against a computer opponent, track their game statistics, and compare their results on a leaderboard.
 
-Questo progetto nasce come lavoro per il corso di Progettazione Web. L'applicazione permette di giocare contro il computer, registrare le proprie statistiche e confrontarsi con altri giocatori in una classifica.
+## Features
 
-## Funzionalità principali
+- Play Cinquecento against a computer opponent
+- Register and sign in to a player account
+- Track games played and won
+- View the player leaderboard
+- Play with declarations and the game's scoring rules
+- Use a canvas-based game interface
 
-- Gioco contro l'intelligenza artificiale
-- Sistema di registrazione e autenticazione
-- Tracciamento delle statistiche (partite giocate e vinte)
-- Classifica generale dei giocatori
-- Implementazione completa delle regole incluse le dichiarazioni
-- Interfaccia grafica con canvas HTML5
+## Technology
 
-## Tecnologie
+- **Frontend:** HTML5, CSS3, and JavaScript; HTML Canvas for game rendering
+- **Backend:** PHP
+- **Database:** MySQL
+- **Local development:** XAMPP (Apache and MySQL)
 
-**Frontend:**
-- HTML5, CSS3, JavaScript
-- Canvas per il rendering della grafica di gioco
+## Project structure
 
-**Backend:**
-- PHP per la gestione server-side
-- MySQL per il database
-
-**Ambiente di sviluppo:**
-- XAMPP (Apache + MySQL)
-
-## Struttura del progetto
-
-```
+```text
 Cinquecento/
-├── index.php                    # Entry point
-├── db.sql                       # Schema database
-├── css/                         # Stili
-├── html/                        # Pagine (home, game, login, profile, classifica, regole)
-├── php/                         # Script backend
-├── scripts/                     # Logica JavaScript del gioco
-└── images/                      # Grafica
+├── index.php                 # Redirects to the home page
+├── db.sql                    # Database schema and initial data
+├── css/                      # Stylesheets
+├── html/                     # Home, game, login, profile, leaderboard, and rules pages
+├── php/                      # Backend scripts and database/session configuration
+├── scripts/                  # Card, player, game, and UI JavaScript
+└── images/                   # Card and interface assets
 ```
 
-## Database
+## Data model
 
-Il database `cinquecento_db` contiene una tabella `users` con:
-- username, password (hash bcrypt)
-- registration_date
-- played_games, won_games
+The `cinquecento_db` database stores player accounts in a `users` table, including usernames, password hashes, registration dates, and played/won game totals.
 
-## Installazione
+## Getting started
 
-1. Clonare il repository nella cartella htdocs di XAMPP
-2. Avviare Apache e MySQL
-3. Importare `db.sql` in phpMyAdmin per creare il database
-4. Verificare le credenziali in `php/db_config.php`
-5. Aprire http://localhost/Cinquecento
+1. Clone the repository into your XAMPP `htdocs` directory.
+2. Start Apache and MySQL from the XAMPP Control Panel.
+3. Configure the local database connection in `php/db_config.php`.
+4. Import `db.sql` using phpMyAdmin.
+5. Open `http://localhost/Cinquecento` in your browser.
 
-## Regole del gioco
+> **Warning:** `db.sql` begins by dropping and recreating `cinquecento_db`. Back up any existing data or edit the SQL file before importing if you need to preserve that database.
 
-Obiettivo: raggiungere 500 punti per primo.
+## Game rules
 
-Si gioca con un mazzo di 40 carte. Vengono distribuite 5 carte a testa.
+The goal is to be the first player to reach 500 points. The game uses a 40-card deck, with five cards dealt to each player.
 
-**Ordine di presa** (dal più forte al più debole):
-Asso, Tre, Re, Cavallo, Fante, Sette, Sei, Cinque, Quattro, Due
+**Card-taking order, strongest to weakest:** Ace, Three, King, Knight, Jack, Seven, Six, Five, Four, Two.
 
-**Dichiarazioni:**
-- Per dichiarare serve la coppia Cavallo-Re dello stesso seme
-- La prima dichiarazione vale 40 punti e stabilisce il seme di briscola
-- Le dichiarazioni successive valgono 20 punti
-- Le carte di briscola possono essere battute solo da altre briscole
+**Declarations:**
 
-**Punteggio delle carte:**
-- Asso: 11 punti
-- Tre: 10 punti  
-- Re: 4 punti
-- Cavallo: 3 punti
-- Fante: 2 punti
-- Altre carte: 0 punti
+- A declaration requires the King and Knight of the same suit.
+- The first declaration is worth 40 points and sets the trump suit.
+- Each subsequent declaration is worth 20 points.
+- A trump card can only be beaten by a card of the trump suit.
 
-In totale ci sono 120 punti distribuiti nel mazzo.
+**Card points:**
 
-## Note tecniche
+| Card | Points |
+| --- | ---: |
+| Ace | 11 |
+| Three | 10 |
+| King | 4 |
+| Knight | 3 |
+| Jack | 2 |
+| All other cards | 0 |
 
-Le password sono criptate con bcrypt tramite `password_hash()` di PHP.
-La gestione delle sessioni è implementata tramite le funzioni native di PHP.
+There are 120 card points in the deck.
 
-## Possibili sviluppi futuri
+## Security
 
-- Multiplayer online
-- Miglioramento dell'AI
-- Ottimizzazione mobile
-- Tutorial interattivo
+The current implementation uses PHP's `password_hash()` and `password_verify()` for password hashing, prepared statements in the login and registration flow, and hardened PHP session settings. These are useful safeguards, but do not by themselves make the application production-ready.
 
-## Autore
+Before deploying publicly, the security roadmap includes moving database credentials out of source code, requiring HTTPS and secure session cookies, adding CSRF protection and consistent input/output validation, and enforcing game results and score updates on the server rather than trusting client-side state.
+
+## Roadmap
+
+The following items are planned; they are not features of the current release.
+
+1. **Strengthen the foundation:** centralize and test the game rules, improve mobile usability, and address the production security work listed above.
+2. **Refactor the AI:** separate the computer opponent's decision-making from the game flow so strategies can be tested, improved, and extended without destabilizing the rules engine.
+3. **Build online multiplayer:** make the server authoritative for game state and turn validation, then add online matchmaking, synchronized turns, and recovery from interrupted connections.
+4. **Improve onboarding:** add an interactive tutorial to help new players learn the rules and declarations.
+
+## Author
 
 Francesco ([@whowasfra](https://github.com/whowasfra))
 
-Progetto realizzato per Progettazione Web.
+Created as a Web Design course project.
