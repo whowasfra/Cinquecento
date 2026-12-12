@@ -75,7 +75,7 @@ There are 120 card points in the deck.
 
 ## Security
 
-The current implementation uses PHP's `password_hash()` and `password_verify()` for password hashing, prepared statements in the login and registration flow, and hardened PHP session settings. These are useful safeguards, but do not by themselves make the application production-ready.
+The current implementation uses PHP's `password_hash()` and `password_verify()` for password hashing, prepared statements in the login and registration flow, and hardened PHP session settings. The checked-in `php/db_config.php` uses only the standard local XAMPP connection (`localhost`, `root`, and an empty password); these development defaults are not suitable for a public deployment. These safeguards do not by themselves make the application production-ready.
 
 Before deploying publicly, the security roadmap includes moving database credentials out of source code, requiring HTTPS and secure session cookies, adding CSRF protection and consistent input/output validation, and enforcing game results and score updates on the server rather than trusting client-side state.
 
@@ -83,10 +83,12 @@ Before deploying publicly, the security roadmap includes moving database credent
 
 The following items are planned; they are not features of the current release.
 
-1. **Strengthen the foundation:** centralize and test the game rules, improve mobile usability, and address the production security work listed above.
-2. **Refactor the AI:** separate the computer opponent's decision-making from the game flow so strategies can be tested, improved, and extended without destabilizing the rules engine.
-3. **Build online multiplayer:** make the server authoritative for game state and turn validation, then add online matchmaking, synchronized turns, and recovery from interrupted connections.
-4. **Improve onboarding:** add an interactive tutorial to help new players learn the rules and declarations.
+1. **Extract a deterministic game engine:** refactor the JavaScript rules into a deterministic, testable engine that can be shared by the client and server. Keep move validation and authoritative game state on the server to prevent clients from submitting invalid or manipulated results.
+2. **Add real-time 1v1 multiplayer:** introduce a WebSocket server for synchronized turns, matchmaking, and private rooms. Node.js with Socket.IO or PHP with Ratchet are candidate approaches; the implementation will need to select one.
+3. **Prepare for deployment and verify the rules:** containerize the application with Docker, including its PHP/Node.js services and MySQL database, and create an automated rules test suite with specific coverage for declarations. Use this foundation to prepare for an online deployment.
+4. **Improve onboarding and usability:** add an interactive tutorial for the rules and declarations, and improve the mobile experience.
+
+Production security work—including externalizing database credentials, HTTPS and secure session cookies, CSRF protection, and input/output validation—is also required before public deployment; see [Security](#security).
 
 ## Author
 
